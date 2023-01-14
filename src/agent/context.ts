@@ -1,6 +1,6 @@
 import { AgentContext } from "core";
-import { ChromiumAgent } from "./chromium.agent";
+import { Browser } from "puppeteer";
 
-export class ChromiumAgentContext extends AgentContext<ChromiumAgent>{
+export class ChromiumAgentContext extends AgentContext<Browser>{
 
 }

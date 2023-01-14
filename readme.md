@@ -41,3 +41,9 @@ export class Project{
     */
 }
 ```
+
+$$$$$$ Features  $$$$$$$
+
+Task Option Multi-selection value options ( example : button type in click puppeteer action .)
+Task option default value.
+Task option validation ( not null , email , tel , decimal ....)
