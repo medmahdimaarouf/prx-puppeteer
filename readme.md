@@ -51,3 +51,4 @@ Task option validation ( not null , email , tel , decimal ....)
 !!!!! Missed features !!!s!!!!!s
 
 !! Looping tasks and conditional tasks are missed with this conception !!
+--> Try to use Observable pattern to perform this action issues.
