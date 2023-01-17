@@ -1,7 +1,7 @@
-import { Task, BaseTask, Option, BaseDataPipe } from "core";
-import { TaskContext } from "core/task/context";
 import { Browser, Page } from "puppeteer";
 import { Observable } from "rxjs";
+import { BaseDataPipe, BaseTask, Task, Option, TaskContext, TaskObservable } from "../core";
+
 
 @Task({
     name: 'Text'
@@ -10,13 +10,14 @@ export class TextTask extends BaseTask<TaskContext<Browser>> {
     @Option({ name: 'selector', required: true })
     selector: string;
     pipe: BaseDataPipe;
-    start(context: TaskContext<Browser>): Observable<TaskContext<Browser>> {
-        return new Observable(susbcriber => {
+    start(context: TaskContext<Browser>): TaskObservable<TaskContext<Browser>> {
+        return new TaskObservable(susbcriber => {
             const browser: Browser = context.agentConext.agent;
             let page: Page = browser.pages()[0];
             const text = page.$eval(this.selector, (elm) => elm.textContent)
             this.pipe.accumulate(text);
-            susbcriber.next(context);
+            return context;
+            // susbcriber.next(context);
         })
     }
 }
