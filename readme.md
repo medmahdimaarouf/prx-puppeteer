@@ -52,3 +52,4 @@ Task option validation ( not null , email , tel , decimal ....)
 
 !! Looping tasks and conditional tasks are missed with this conception !!
 --> Try to use Observable pattern to perform this action issues.
+--> OTHER IDEA ! , you can you use task context as TaskObservable class and next() method to assume this feature work .
