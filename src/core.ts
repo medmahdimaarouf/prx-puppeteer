@@ -1,1 +1,1 @@
-export * from "../../proxtractor-core/src";
+export * from "../core";
