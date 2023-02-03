@@ -1,33 +1,33 @@
-import { Module, CommonModule } from "./core";
-import { TextTask, ClickTask, HoverTask, FocusTask, InputTask, NewPageTask, GoBackTask, GoForwardTask } from "./tasks";
+import { Driver, CommonModule } from "./core";
+import { TextAction, ClickAction, HoverAction, FocusAction, InputAction, NewPageAction, GoBackAction, GoForwardAction } from "./actions";
 
-@Module({
+@Driver({
     decalration: [
-        TextTask,
-        ClickTask,
-        HoverTask,
-        FocusTask,
-        InputTask,
-        NewPageTask,
-        GoBackTask,
-        GoForwardTask,
-        GoForwardTask
+        TextAction,
+        ClickAction,
+        HoverAction,
+        FocusAction,
+        InputAction,
+        NewPageAction,
+        GoBackAction,
+        GoForwardAction,
+        GoForwardAction
     ],
     imports: [
         CommonModule
     ],
     exports: [
-        TextTask,
-        ClickTask,
-        HoverTask,
-        FocusTask,
-        InputTask,
-        NewPageTask,
-        GoBackTask,
-        GoForwardTask,
-        GoForwardTask
+        TextAction,
+        ClickAction,
+        HoverAction,
+        FocusAction,
+        InputAction,
+        NewPageAction,
+        GoBackAction,
+        GoForwardAction,
+        GoForwardAction
     ]
 })
-export class PrxPuppeteerModule {
+export class PrxPuppeteerDriver {
 
 }

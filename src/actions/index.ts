@@ -1,14 +1,14 @@
+import { ActionContext, Option, BaseAction, Action } from "../core";
 import { Browser, Page } from "puppeteer";
 import { Observable } from "rxjs";
-import { BaseTask, Task, Option, TaskContext, TaskObservable, Module, CommonModule } from "../../core";
 
-@Task({
-    name: 'Text'
+@Action({
+    selector: 'text',
 })
-export class TextTask extends BaseTask<TaskContext<Browser>> {
+export class TextAction extends BaseAction<ActionContext<Browser>> {
     @Option({ name: 'selector', required: true })
     selector: string;
-    start(context: TaskContext<Browser>): Observable<TaskContext<Browser>> {
+    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
         return new Observable(susbcriber => {
             const browser: Browser = context.agentConext.agent;
             let page: Page = browser.pages()[0];
@@ -20,10 +20,10 @@ export class TextTask extends BaseTask<TaskContext<Browser>> {
     }
 }
 
-@Task({
-    name: 'Click'
+@Action({
+    selector: 'Click'
 })
-export class ClickTask extends BaseTask<TaskContext<Browser>> {
+export class ClickAction extends BaseAction<ActionContext<Browser>> {
     @Option({ name: 'selector', required: true })
     selector: string;
     @Option({ name: 'delay' })
@@ -32,7 +32,7 @@ export class ClickTask extends BaseTask<TaskContext<Browser>> {
     clickCount: number;
     @Option({ name: 'button' })
     button: 'left' | 'right' | 'middle' | 'back' | 'forward';
-    start(context: TaskContext<Browser>): Observable<TaskContext<Browser>> {
+    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
         return new Observable(susbcriber => {
             const browser: Browser = context.agentConext.agent;
             let page: Page = browser.pages()[0];
@@ -48,14 +48,14 @@ export class ClickTask extends BaseTask<TaskContext<Browser>> {
 }
 
 
-@Task({
-    name: 'Hover'
+@Action({
+    selector: 'Hover'
 })
-export class HoverTask extends BaseTask<TaskContext<Browser>> {
+export class HoverAction extends BaseAction<ActionContext<Browser>> {
     @Option({ name: 'selector', required: true })
     selector: string;
 
-    start(context: TaskContext<Browser>): Observable<TaskContext<Browser>> {
+    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
         return new Observable(susbcriber => {
             const browser: Browser = context.agentConext.agent;
             let page: Page = browser.pages()[0];
@@ -66,14 +66,14 @@ export class HoverTask extends BaseTask<TaskContext<Browser>> {
     }
 }
 
-@Task({
-    name: 'Focus'
+@Action({
+    selector: 'Focus'
 })
-export class FocusTask extends BaseTask<TaskContext<Browser>> {
+export class FocusAction extends BaseAction<ActionContext<Browser>> {
     @Option({ name: 'selector', required: true })
     selector: string;
 
-    start(context: TaskContext<Browser>): Observable<TaskContext<Browser>> {
+    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
         return new Observable(susbcriber => {
             const browser: Browser = context.agentConext.agent;
             let page: Page = browser.pages()[0];
@@ -84,16 +84,16 @@ export class FocusTask extends BaseTask<TaskContext<Browser>> {
     }
 }
 
-@Task({
-    name: 'Input'
+@Action({
+    selector: 'Input'
 })
-export class InputTask extends BaseTask<TaskContext<Browser>> {
+export class InputAction extends BaseAction<ActionContext<Browser>> {
     @Option({ name: 'selector', required: true })
     selector: string;
     @Option({ name: 'text', required: true })
     text: string;
 
-    start(context: TaskContext<Browser>): Observable<TaskContext<Browser>> {
+    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
         return new Observable(susbcriber => {
             const browser: Browser = context.agentConext.agent;
             let page: Page = browser.pages()[0];
@@ -105,12 +105,12 @@ export class InputTask extends BaseTask<TaskContext<Browser>> {
     }
 }
 
-@Task({
-    name: 'NewPage'
+@Action({
+    selector: 'NewPage'
 })
-export class NewPageTask extends BaseTask<TaskContext<Browser>> {
+export class NewPageAction extends BaseAction<ActionContext<Browser>> {
 
-    start(context: TaskContext<Browser>): Observable<TaskContext<Browser>> {
+    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
         return new Observable(susbcriber => {
             const browser: Browser = context.agentConext.agent;
             browser.newPage().then(() => {
@@ -120,13 +120,13 @@ export class NewPageTask extends BaseTask<TaskContext<Browser>> {
     }
 }
 
-@Task({
-    name: 'GoTo'
+@Action({
+    selector: 'GoTo'
 })
-export class GoToTask extends BaseTask<TaskContext<Browser>> {
+export class GoToAction extends BaseAction<ActionContext<Browser>> {
     @Option({ name: 'url', required: true })
     url: string;
-    start(context: TaskContext<Browser>): Observable<TaskContext<Browser>> {
+    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
         return new Observable(susbcriber => {
             const browser: Browser = context.agentConext.agent;
             let page: Page = browser.pages()[0];
@@ -137,12 +137,12 @@ export class GoToTask extends BaseTask<TaskContext<Browser>> {
     }
 }
 
-@Task({
-    name: 'GoBack'
+@Action({
+    selector: 'GoBack'
 })
-export class GoBackTask extends BaseTask<TaskContext<Browser>> {
+export class GoBackAction extends BaseAction<ActionContext<Browser>> {
 
-    start(context: TaskContext<Browser>): Observable<TaskContext<Browser>> {
+    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
         return new Observable(susbcriber => {
             const browser: Browser = context.agentConext.agent;
             let page: Page = browser.pages()[0];
@@ -153,12 +153,12 @@ export class GoBackTask extends BaseTask<TaskContext<Browser>> {
     }
 }
 
-@Task({
-    name: 'GoForward'
+@Action({
+    selector: 'GoForward'
 })
-export class GoForwardTask extends BaseTask<TaskContext<Browser>> {
+export class GoForwardAction extends BaseAction<ActionContext<Browser>> {
 
-    start(context: TaskContext<Browser>): Observable<TaskContext<Browser>> {
+    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
         return new Observable(susbcriber => {
             const browser: Browser = context.agentConext.agent;
             let page: Page = browser.pages()[0];
