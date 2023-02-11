@@ -1,8 +1,8 @@
-import { Driver, CommonModule, BrowserDriver, BrowserAgent } from "./core";
+import { Driver, CommonModule, BrowserDriver, BrowserAgent, Module, PrxModule } from "./core";
 import { TextAction, ClickAction, HoverAction, FocusAction, InputAction, NewPageAction, GoBackAction, GoForwardAction } from "./actions";
 import { PuppeteerChromiumAgent } from "./agent";
 
-@Driver({
+@PrxModule({
     decalration: [
         TextAction,
         ClickAction,
@@ -29,12 +29,11 @@ import { PuppeteerChromiumAgent } from "./agent";
         GoForwardAction
     ]
 })
-export class PrxPuppeteerDriver extends BrowserDriver<PuppeteerChromiumAgent>{
-    getAgent(): PuppeteerChromiumAgent {
-        throw new Error("Method not implemented.");
-    }
-    closeAgent(): void {
-        throw new Error("Method not implemented.");
-    }
+
+export class PrxPuppeteerModule {
 
 }
+
+export * from "./actions";
+export * from "./agent";
+export * from "./driver";
