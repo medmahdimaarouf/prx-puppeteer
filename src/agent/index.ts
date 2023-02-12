@@ -1,4 +1,4 @@
-import { BrowserAgent } from "core";
+import { BrowserAgent } from "../core";
 import { Page, Browser } from "puppeteer";
 
 export class PuppeteerChromiumAgent extends BrowserAgent {
