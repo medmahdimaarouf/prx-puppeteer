@@ -163,7 +163,7 @@ Task Option Multi-selection value options ( example : button type in click puppe
 - Proxtractor multi-driver is disabled by this way.
 - Proxtractor json maniest files for drivers/projects.
 - update module/driver diffs and annotation
-
+```
 @PrxModule({
     declarations:[
     // all actions,tasks and pipes are included here.
@@ -187,4 +187,4 @@ export class MyModule extends Module{
   }
 
 }
-
+```
