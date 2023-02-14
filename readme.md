@@ -164,10 +164,27 @@ Task Option Multi-selection value options ( example : button type in click puppe
 - Proxtractor json maniest files for drivers/projects.
 - update module/driver diffs and annotation
 
-@Module({
-    driver:{
-        agent
-    }
+@PrxModule({
+    declarations:[
+    // all actions,tasks and pipes are included here.
+    ],
+    imports:[
+    // all immorted modules are included here 
+    ],
+    exports:[
+    // all exports module are included here.
+    ]
 })
+export class MyModule extends Module{
 
+  // forRoot method created to implement root module injection ( singleton root injecttion ).
+  forRoot(config?:ModuleConfig):Module{
+    return ...
+  }
+  // forChild method created to implement child module injection .
+  forChild(config?:ModuleConfig):Module{
+    return ...
+  }
+
+}
 
