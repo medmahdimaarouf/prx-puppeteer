@@ -188,3 +188,15 @@ export class MyModule extends Module{
 
 }
 ```
+#Bootsrap module main.ts
+
+```
+import {proxtractor} from "proxtractor";
+
+Proxtractor.bootstrapModule(MyModule).then(res=>
+    console.log(res)
+   ).catch(error=>
+    console.error(error)
+ ));
+
+```
