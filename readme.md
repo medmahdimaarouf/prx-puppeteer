@@ -163,11 +163,40 @@ Task Option Multi-selection value options ( example : button type in click puppe
 - Proxtractor multi-driver is disabled by this way.
 - Proxtractor json maniest files for drivers/projects.
 - update module/driver diffs and annotation
-
-@Module({
-    driver:{
-        agent
-    }
+```
+@PrxModule({
+    declarations:[
+    // all actions,tasks and pipes are included here.
+    ],
+    imports:[
+    // all immorted modules are included here 
+    ],
+    exports:[
+    // all exports module are included here.
+    ]
 })
+export class MyModule extends Module{
 
+  // forRoot method created to implement root module injection ( singleton root injecttion ).
+  forRoot(config?:ModuleConfig):Module{
+    return ...
+  }
+  // forChild method created to implement child module injection .
+  forChild(config?:ModuleConfig):Module{
+    return ...
+  }
 
+}
+```
+#Bootsrap module main.ts
+
+```
+import {proxtractor} from "proxtractor";
+
+Proxtractor.bootstrapModule(MyModule).then(res=>
+    console.log(res)
+   ).catch(error=>
+    console.error(error)
+ ));
+
+```
