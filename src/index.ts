@@ -14,7 +14,6 @@ import * as puppeteer from "puppeteer";
         NewPageAction,
         GoBackAction,
         GoForwardAction,
-        GoForwardAction
     ],
     imports: [
         CommonModule
@@ -28,7 +27,6 @@ import * as puppeteer from "puppeteer";
         NewPageAction,
         GoBackAction,
         GoForwardAction,
-        GoForwardAction
     ]
 })
 

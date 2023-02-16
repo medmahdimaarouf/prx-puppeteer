@@ -1,8 +1,8 @@
-import { ActionContext, Option, BaseAction, Action } from "../core";
+import { ActionContext, Option, BaseAction, PrxAction } from "../core";
 import { Browser, Page } from "puppeteer";
 import { Observable } from "rxjs";
 
-@Action({
+@PrxAction({
     selector: 'text',
 })
 export class TextAction extends BaseAction<ActionContext<Browser>> {
@@ -20,7 +20,7 @@ export class TextAction extends BaseAction<ActionContext<Browser>> {
     }
 }
 
-@Action({
+@PrxAction({
     selector: 'Click'
 })
 export class ClickAction extends BaseAction<ActionContext<Browser>> {
@@ -48,7 +48,7 @@ export class ClickAction extends BaseAction<ActionContext<Browser>> {
 }
 
 
-@Action({
+@PrxAction({
     selector: 'Hover'
 })
 export class HoverAction extends BaseAction<ActionContext<Browser>> {
@@ -66,7 +66,7 @@ export class HoverAction extends BaseAction<ActionContext<Browser>> {
     }
 }
 
-@Action({
+@PrxAction({
     selector: 'Focus'
 })
 export class FocusAction extends BaseAction<ActionContext<Browser>> {
@@ -84,7 +84,7 @@ export class FocusAction extends BaseAction<ActionContext<Browser>> {
     }
 }
 
-@Action({
+@PrxAction({
     selector: 'Input'
 })
 export class InputAction extends BaseAction<ActionContext<Browser>> {
@@ -105,7 +105,7 @@ export class InputAction extends BaseAction<ActionContext<Browser>> {
     }
 }
 
-@Action({
+@PrxAction({
     selector: 'NewPage'
 })
 export class NewPageAction extends BaseAction<ActionContext<Browser>> {
@@ -120,7 +120,7 @@ export class NewPageAction extends BaseAction<ActionContext<Browser>> {
     }
 }
 
-@Action({
+@PrxAction({
     selector: 'GoTo'
 })
 export class GoToAction extends BaseAction<ActionContext<Browser>> {
@@ -137,7 +137,7 @@ export class GoToAction extends BaseAction<ActionContext<Browser>> {
     }
 }
 
-@Action({
+@PrxAction({
     selector: 'GoBack'
 })
 export class GoBackAction extends BaseAction<ActionContext<Browser>> {
@@ -153,7 +153,7 @@ export class GoBackAction extends BaseAction<ActionContext<Browser>> {
     }
 }
 
-@Action({
+@PrxAction({
     selector: 'GoForward'
 })
 export class GoForwardAction extends BaseAction<ActionContext<Browser>> {
