@@ -1,11 +1,11 @@
-import { Puppeteer } from "puppeteer";
-import { ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction } from "./actions";
-import { PrxPuppeteerModuleConfig } from "./config";
-import { CommonModule, PrxDriverModule, PrxModule } from "./core";
 import * as puppeteer from "puppeteer";
+import { ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction } from "./actions";
+import { PuppeteerChromiumAgent } from "./agent";
+import { PrxPuppeteerDriverConfig } from "./config";
+import { BrowserAgent, BrowserAgentDriver, ConfiguredDriver, PrxDriver } from "./core";
 
-@PrxModule({
-    decalration: [
+@PrxDriver({
+    actions: [
         TextAction,
         ClickAction,
         HoverAction,
@@ -15,23 +15,52 @@ import * as puppeteer from "puppeteer";
         GoBackAction,
         GoForwardAction,
     ],
-    imports: [
-        CommonModule
-    ],
-    exports: [
-        TextAction,
-        ClickAction,
-        HoverAction,
-        FocusAction,
-        InputAction,
-        NewPageAction,
-        GoBackAction,
-        GoForwardAction,
-    ]
+    agent: PuppeteerChromiumAgent
 })
+export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> implements BrowserAgentDriver<PuppeteerChromiumAgent> {
+    constructor(c: PrxPuppeteerDriverConfig) {
+        super(c)
+    }
+    getAgent(): PuppeteerChromiumAgent {
+        throw new Error("Method not implemented.");
+    }
+    closeAgent(): void {
+        throw new Error("Method not implemented.");
+    }
 
-export class PrxPuppeteerModule extends PrxDriverModule {
-    private agent: puppeteer.Browser;
+    load(): BrowserAgentDriver<PuppeteerChromiumAgent> {
+        throw new Error("Method not implemented.");
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+export * from "./actions";
+export * from "./agent";
+
+/*
+
+private agent: puppeteer.Browser;
     bootstrap(): Promise<any> {
         return new Promise((resolve, reject) => {
             puppeteer.connect({
@@ -60,9 +89,5 @@ export class PrxPuppeteerModule extends PrxDriverModule {
     static forChild = (config: PrxPuppeteerModuleConfig): PrxPuppeteerModule => {
         return new PrxPuppeteerModule({ wsEndPoint: config.chromium.wsEndpoint, args: config.chromium.args });
     }
-}
-
-export * from "./actions";
-export * from "./agent";
-export * from "./driver";
+    */
 

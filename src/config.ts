@@ -1,6 +1,6 @@
-import { PrxRootModuleConfig } from "core/module/config";
+import { IDriverConfiguration } from "./core";
 
-export interface PrxPuppeteerModuleConfig extends PrxRootModuleConfig {
+export interface PrxPuppeteerDriverConfig extends IDriverConfiguration {
     chromium: {
         wsEndpoint: string,
         args: Array<string>,
