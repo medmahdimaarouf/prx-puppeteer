@@ -1,8 +1,13 @@
 import { BrowserAgent } from "../core";
 import { Page, Browser } from "puppeteer";
 
-export class PuppeteerChromiumAgent extends BrowserAgent {
+
+export class ChromiumBrowserAgent extends BrowserAgent {
     browser: Browser;
+
+    newPage<Page>(): Promise<Page> {
+        return this.browser.newPage();
+    }
 
     getPages<Page>(): Promise<Page[]> {
         return this.browser.pages().then();
@@ -13,6 +18,4 @@ export class PuppeteerChromiumAgent extends BrowserAgent {
     close(): void {
         this.browser.close();
     }
-
-
 }

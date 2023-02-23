@@ -1,17 +1,17 @@
 import { ActionContext, Option, BaseAction, PrxAction } from "../core";
-import { Browser, Page } from "puppeteer";
+import * as puppeteer from "puppeteer";
 import { Observable } from "rxjs";
+import { ChromiumBrowserAgent } from "proxtractor-puppeteer/agent";
 
 @PrxAction({
     selector: 'text',
 })
-export class TextAction extends BaseAction<ActionContext<Browser>> {
+export class TextAction extends BaseAction<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
     selector: string;
-    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
+    start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(susbcriber => {
-            const browser: Browser = context.agentConext.agent;
-            let page: Page = browser.pages()[0];
+            let page: puppeteer.Page = context.agent.getPage(0);
             const text = page.$eval(this.selector, (elm) => elm.textContent)
             //this.pipe.accumulate(text);
             // return context;
@@ -23,7 +23,7 @@ export class TextAction extends BaseAction<ActionContext<Browser>> {
 @PrxAction({
     selector: 'Click'
 })
-export class ClickAction extends BaseAction<ActionContext<Browser>> {
+export class ClickAction extends BaseAction<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
     selector: string;
     @Option({ name: 'delay' })
@@ -32,10 +32,9 @@ export class ClickAction extends BaseAction<ActionContext<Browser>> {
     clickCount: number;
     @Option({ name: 'button' })
     button: 'left' | 'right' | 'middle' | 'back' | 'forward';
-    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
+    start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(susbcriber => {
-            const browser: Browser = context.agentConext.agent;
-            let page: Page = browser.pages()[0];
+            let page: puppeteer.Page = context.agent.getPage(0);
             page.click(this.selector, this.hasOptions() ? { delay: this.delay, button: this.button, clickCount: this.clickCount } : undefined).then(() => {
                 susbcriber.next(context);
             }).catch(error => susbcriber.error(error))
@@ -51,14 +50,14 @@ export class ClickAction extends BaseAction<ActionContext<Browser>> {
 @PrxAction({
     selector: 'Hover'
 })
-export class HoverAction extends BaseAction<ActionContext<Browser>> {
+export class HoverAction extends BaseAction<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
     selector: string;
 
-    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
+    start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(susbcriber => {
-            const browser: Browser = context.agentConext.agent;
-            let page: Page = browser.pages()[0];
+
+            let page: puppeteer.Page = context.agent.getPage(0);
             page.hover(this.selector).then(() => {
                 susbcriber.next(context);
             }).catch(error => susbcriber.error(error))
@@ -69,14 +68,14 @@ export class HoverAction extends BaseAction<ActionContext<Browser>> {
 @PrxAction({
     selector: 'Focus'
 })
-export class FocusAction extends BaseAction<ActionContext<Browser>> {
+export class FocusAction extends BaseAction<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
     selector: string;
 
-    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
+    start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(susbcriber => {
-            const browser: Browser = context.agentConext.agent;
-            let page: Page = browser.pages()[0];
+
+            let page: puppeteer.Page = context.agent.getPage(0);
             page.focus(this.selector).then(() => {
                 susbcriber.next(context);
             }).catch(error => susbcriber.error(error))
@@ -87,16 +86,16 @@ export class FocusAction extends BaseAction<ActionContext<Browser>> {
 @PrxAction({
     selector: 'Input'
 })
-export class InputAction extends BaseAction<ActionContext<Browser>> {
+export class InputAction extends BaseAction<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
     selector: string;
     @Option({ name: 'text', required: true })
     text: string;
 
-    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
+    start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(susbcriber => {
-            const browser: Browser = context.agentConext.agent;
-            let page: Page = browser.pages()[0];
+
+            let page: puppeteer.Page = context.agent.getPage(0);
             page.type(this.selector, this.text).then(() => {
                 susbcriber.next(context);
                 //this.pipe.accumulate(this.text)
@@ -108,12 +107,11 @@ export class InputAction extends BaseAction<ActionContext<Browser>> {
 @PrxAction({
     selector: 'NewPage'
 })
-export class NewPageAction extends BaseAction<ActionContext<Browser>> {
+export class NewPageAction extends BaseAction<ChromiumBrowserAgent> {
 
-    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
+    start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(susbcriber => {
-            const browser: Browser = context.agentConext.agent;
-            browser.newPage().then(() => {
+            context.agent.getPage(0).then(() => {
                 susbcriber.next(context);
             }).catch(error => susbcriber.error(error))
         })
@@ -123,13 +121,13 @@ export class NewPageAction extends BaseAction<ActionContext<Browser>> {
 @PrxAction({
     selector: 'GoTo'
 })
-export class GoToAction extends BaseAction<ActionContext<Browser>> {
+export class GoToAction extends BaseAction<ChromiumBrowserAgent> {
     @Option({ name: 'url', required: true })
     url: string;
-    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
+    start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(susbcriber => {
-            const browser: Browser = context.agentConext.agent;
-            let page: Page = browser.pages()[0];
+
+            let page: puppeteer.Page = context.agent.getPage(0);
             page.goto(this.url).then(() => {
                 susbcriber.next(context);
             }).catch(error => susbcriber.error(error))
@@ -140,12 +138,12 @@ export class GoToAction extends BaseAction<ActionContext<Browser>> {
 @PrxAction({
     selector: 'GoBack'
 })
-export class GoBackAction extends BaseAction<ActionContext<Browser>> {
+export class GoBackAction extends BaseAction<ChromiumBrowserAgent> {
 
-    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
+    start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(susbcriber => {
-            const browser: Browser = context.agentConext.agent;
-            let page: Page = browser.pages()[0];
+
+            let page: puppeteer.Page = context.agent.getPage(0);
             page.goBack().then(() => {
                 susbcriber.next(context);
             }).catch(error => susbcriber.error(error))
@@ -156,12 +154,12 @@ export class GoBackAction extends BaseAction<ActionContext<Browser>> {
 @PrxAction({
     selector: 'GoForward'
 })
-export class GoForwardAction extends BaseAction<ActionContext<Browser>> {
+export class GoForwardAction extends BaseAction<ChromiumBrowserAgent> {
 
-    start(context: ActionContext<Browser>): Observable<ActionContext<Browser>> {
+    start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(susbcriber => {
-            const browser: Browser = context.agentConext.agent;
-            let page: Page = browser.pages()[0];
+
+            let page: puppeteer.Page = context.agent.getPage(0);
             page.goBack().then(() => {
                 susbcriber.next(context);
             }).catch(error => susbcriber.error(error))

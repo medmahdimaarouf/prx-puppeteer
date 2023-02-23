@@ -1,6 +1,6 @@
 import * as puppeteer from "puppeteer";
 import { ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction } from "./actions";
-import { PuppeteerChromiumAgent } from "./agent";
+import { ChromiumBrowserAgent } from "./agent";
 import { PrxPuppeteerDriverConfig } from "./config";
 import { BrowserAgent, BrowserAgentDriver, ConfiguredDriver, PrxDriver } from "./core";
 
@@ -15,20 +15,20 @@ import { BrowserAgent, BrowserAgentDriver, ConfiguredDriver, PrxDriver } from ".
         GoBackAction,
         GoForwardAction,
     ],
-    agent: PuppeteerChromiumAgent
+    agent: ChromiumBrowserAgent
 })
-export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> implements BrowserAgentDriver<PuppeteerChromiumAgent> {
+export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> implements BrowserAgentDriver<ChromiumBrowserAgent> {
     constructor(c: PrxPuppeteerDriverConfig) {
         super(c)
     }
-    getAgent(): PuppeteerChromiumAgent {
+    getAgent(): ChromiumBrowserAgent {
         throw new Error("Method not implemented.");
     }
     closeAgent(): void {
         throw new Error("Method not implemented.");
     }
 
-    load(): BrowserAgentDriver<PuppeteerChromiumAgent> {
+    load(): BrowserAgentDriver<ChromiumBrowserAgent> {
         throw new Error("Method not implemented.");
     }
 
