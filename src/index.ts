@@ -18,11 +18,14 @@ import { BrowserAgent, BrowserAgentDriver, ConfiguredDriver, PrxDriver } from ".
     agent: ChromiumBrowserAgent
 })
 export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> implements BrowserAgentDriver<ChromiumBrowserAgent> {
+    agent: ChromiumBrowserAgent;
     constructor(c: PrxPuppeteerDriverConfig) {
         super(c)
     }
-    getAgent(): ChromiumBrowserAgent {
-        throw new Error("Method not implemented.");
+    getAgent(): Promise<ChromiumBrowserAgent> {
+        return new Promise((resolve, reject) => {
+            puppeteer.launch()
+        })
     }
     closeAgent(): void {
         throw new Error("Method not implemented.");
