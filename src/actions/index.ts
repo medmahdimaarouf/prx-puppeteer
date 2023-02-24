@@ -1,21 +1,24 @@
-import { ActionContext, Option, BaseAction, PrxAction } from "../core";
+import { ActionContext, Option, Action, PrxAction, DataAction, DataSchemaTextNode } from "../core";
 import * as puppeteer from "puppeteer";
 import { Observable } from "rxjs";
-import { ChromiumBrowserAgent } from "proxtractor-puppeteer/agent";
+import { ChromiumBrowserAgent } from "../agent";
 
 @PrxAction({
     selector: 'text',
 })
-export class TextAction extends BaseAction<ChromiumBrowserAgent> {
+export class TextAction extends DataAction<ChromiumBrowserAgent, DataSchemaTextNode> {
+    public accumulate(data: DataSchemaTextNode, argKey?: string): void {
+        this.data.value = data.value;
+    }
     @Option({ name: 'selector', required: true })
     selector: string;
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(subscriber => {
             context.agent.getPage<puppeteer.Page>(0).then(page => {
-                const text = page.$eval(this.selector, (elm) => elm.textContent)
-                //this.pipe.accumulate(text);
-                // return context;
-                subscriber.next(context);
+                page.$eval(this.selector, (elm) => elm.textContent).then(text => {
+                    this.accumulate(new DataSchemaTextNode(text!));
+                    subscriber.next(context);
+                }, e => subscriber.error(e))
             }).catch(e => subscriber.error(e))
         })
     }
@@ -24,7 +27,7 @@ export class TextAction extends BaseAction<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'Click'
 })
-export class ClickAction extends BaseAction<ChromiumBrowserAgent> {
+export class ClickAction extends Action<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
     selector: string;
     @Option({ name: 'delay' })
@@ -52,7 +55,7 @@ export class ClickAction extends BaseAction<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'Hover'
 })
-export class HoverAction extends BaseAction<ChromiumBrowserAgent> {
+export class HoverAction extends Action<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
     selector: string;
 
@@ -70,7 +73,7 @@ export class HoverAction extends BaseAction<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'Focus'
 })
-export class FocusAction extends BaseAction<ChromiumBrowserAgent> {
+export class FocusAction extends Action<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
     selector: string;
 
@@ -88,7 +91,7 @@ export class FocusAction extends BaseAction<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'Input'
 })
-export class InputAction extends BaseAction<ChromiumBrowserAgent> {
+export class InputAction extends Action<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
     selector: string;
     @Option({ name: 'text', required: true })
@@ -108,7 +111,7 @@ export class InputAction extends BaseAction<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'NewPage'
 })
-export class NewPageAction extends BaseAction<ChromiumBrowserAgent> {
+export class NewPageAction extends Action<ChromiumBrowserAgent> {
 
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(subscriber => {
@@ -122,7 +125,7 @@ export class NewPageAction extends BaseAction<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'GoTo'
 })
-export class GoToAction extends BaseAction<ChromiumBrowserAgent> {
+export class GoToAction extends Action<ChromiumBrowserAgent> {
     @Option({ name: 'url', required: true })
     url: string;
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
@@ -139,7 +142,7 @@ export class GoToAction extends BaseAction<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'GoBack'
 })
-export class GoBackAction extends BaseAction<ChromiumBrowserAgent> {
+export class GoBackAction extends Action<ChromiumBrowserAgent> {
 
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(subscriber => {
@@ -155,7 +158,7 @@ export class GoBackAction extends BaseAction<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'GoForward'
 })
-export class GoForwardAction extends BaseAction<ChromiumBrowserAgent> {
+export class GoForwardAction extends Action<ChromiumBrowserAgent> {
 
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
         return new Observable(subscriber => {

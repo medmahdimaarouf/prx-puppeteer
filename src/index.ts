@@ -24,38 +24,14 @@ export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> 
     }
     getAgent(): Promise<ChromiumBrowserAgent> {
         return new Promise((resolve, reject) => {
-            puppeteer.launch()
+            puppeteer.connect({ browserWSEndpoint: this.conig.chromium.wsEndpoint }).then(browser => {
+                resolve(new ChromiumBrowserAgent(browser))
+            }).catch(e => reject(e))
         })
     }
     closeAgent(): void {
         throw new Error("Method not implemented.");
     }
-
-    load(): BrowserAgentDriver<ChromiumBrowserAgent> {
-        throw new Error("Method not implemented.");
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 export * from "./actions";
