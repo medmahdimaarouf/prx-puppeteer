@@ -10,12 +10,13 @@ export class TextAction extends BaseAction<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
     selector: string;
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
-        return new Observable(susbcriber => {
-            let page: puppeteer.Page = context.agent.getPage(0);
-            const text = page.$eval(this.selector, (elm) => elm.textContent)
-            //this.pipe.accumulate(text);
-            // return context;
-            susbcriber.next(context);
+        return new Observable(subscriber => {
+            context.agent.getPage<puppeteer.Page>(0).then(page => {
+                const text = page.$eval(this.selector, (elm) => elm.textContent)
+                //this.pipe.accumulate(text);
+                // return context;
+                subscriber.next(context);
+            }).catch(e => subscriber.error(e))
         })
     }
 }
@@ -33,11 +34,12 @@ export class ClickAction extends BaseAction<ChromiumBrowserAgent> {
     @Option({ name: 'button' })
     button: 'left' | 'right' | 'middle' | 'back' | 'forward';
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
-        return new Observable(susbcriber => {
-            let page: puppeteer.Page = context.agent.getPage(0);
-            page.click(this.selector, this.hasOptions() ? { delay: this.delay, button: this.button, clickCount: this.clickCount } : undefined).then(() => {
-                susbcriber.next(context);
-            }).catch(error => susbcriber.error(error))
+        return new Observable(subscriber => {
+            context.agent.getPage<puppeteer.Page>(0).then(page => {
+                page.click(this.selector, this.hasOptions() ? { delay: this.delay, button: this.button, clickCount: this.clickCount } : undefined).then(() => {
+                    subscriber.next(context);
+                }).catch(error => subscriber.error(error))
+            }).catch(e => subscriber.error(e))
         })
     }
 
@@ -55,12 +57,12 @@ export class HoverAction extends BaseAction<ChromiumBrowserAgent> {
     selector: string;
 
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
-        return new Observable(susbcriber => {
-
-            let page: puppeteer.Page = context.agent.getPage(0);
-            page.hover(this.selector).then(() => {
-                susbcriber.next(context);
-            }).catch(error => susbcriber.error(error))
+        return new Observable(subscriber => {
+            context.agent.getPage<puppeteer.Page>(0).then(page => {
+                page.hover(this.selector).then(() => {
+                    subscriber.next(context);
+                }).catch(error => subscriber.error(error))
+            }).catch(e => subscriber.error(e))
         })
     }
 }
@@ -73,12 +75,12 @@ export class FocusAction extends BaseAction<ChromiumBrowserAgent> {
     selector: string;
 
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
-        return new Observable(susbcriber => {
-
-            let page: puppeteer.Page = context.agent.getPage(0);
-            page.focus(this.selector).then(() => {
-                susbcriber.next(context);
-            }).catch(error => susbcriber.error(error))
+        return new Observable(subscriber => {
+            context.agent.getPage<puppeteer.Page>(0).then(page => {
+                page.focus(this.selector).then(() => {
+                    subscriber.next(context);
+                }).catch(error => subscriber.error(error))
+            }).catch(e => subscriber.error(e));
         })
     }
 }
@@ -93,13 +95,12 @@ export class InputAction extends BaseAction<ChromiumBrowserAgent> {
     text: string;
 
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
-        return new Observable(susbcriber => {
-
-            let page: puppeteer.Page = context.agent.getPage(0);
-            page.type(this.selector, this.text).then(() => {
-                susbcriber.next(context);
-                //this.pipe.accumulate(this.text)
-            }).catch(error => susbcriber.error(error))
+        return new Observable(subscriber => {
+            context.agent.getPage<puppeteer.Page>(0).then(page => {
+                page.type(this.selector, this.text).then(() => {
+                    subscriber.next(context);
+                }).catch(error => subscriber.error(error))
+            }).catch(e => subscriber.error(e))
         })
     }
 }
@@ -110,10 +111,10 @@ export class InputAction extends BaseAction<ChromiumBrowserAgent> {
 export class NewPageAction extends BaseAction<ChromiumBrowserAgent> {
 
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
-        return new Observable(susbcriber => {
+        return new Observable(subscriber => {
             context.agent.getPage(0).then(() => {
-                susbcriber.next(context);
-            }).catch(error => susbcriber.error(error))
+                subscriber.next(context);
+            }).catch(error => subscriber.error(error))
         })
     }
 }
@@ -125,12 +126,12 @@ export class GoToAction extends BaseAction<ChromiumBrowserAgent> {
     @Option({ name: 'url', required: true })
     url: string;
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
-        return new Observable(susbcriber => {
-
-            let page: puppeteer.Page = context.agent.getPage(0);
-            page.goto(this.url).then(() => {
-                susbcriber.next(context);
-            }).catch(error => susbcriber.error(error))
+        return new Observable(subscriber => {
+            context.agent.getPage<puppeteer.Page>(0).then(page => {
+                page.goto(this.url).then(() => {
+                    subscriber.next(context);
+                }).catch(error => subscriber.error(error))
+            }).catch(e => subscriber.error(e))
         })
     }
 }
@@ -141,12 +142,12 @@ export class GoToAction extends BaseAction<ChromiumBrowserAgent> {
 export class GoBackAction extends BaseAction<ChromiumBrowserAgent> {
 
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
-        return new Observable(susbcriber => {
-
-            let page: puppeteer.Page = context.agent.getPage(0);
-            page.goBack().then(() => {
-                susbcriber.next(context);
-            }).catch(error => susbcriber.error(error))
+        return new Observable(subscriber => {
+            context.agent.getPage<puppeteer.Page>(0).then(page => {
+                page.goBack().then(() => {
+                    subscriber.next(context);
+                }).catch(error => subscriber.error(error))
+            }).catch(e => subscriber.error(e));
         })
     }
 }
@@ -157,12 +158,12 @@ export class GoBackAction extends BaseAction<ChromiumBrowserAgent> {
 export class GoForwardAction extends BaseAction<ChromiumBrowserAgent> {
 
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
-        return new Observable(susbcriber => {
-
-            let page: puppeteer.Page = context.agent.getPage(0);
-            page.goBack().then(() => {
-                susbcriber.next(context);
-            }).catch(error => susbcriber.error(error))
+        return new Observable(subscriber => {
+            context.agent.getPage<puppeteer.Page>(0).then(page => {
+                page.goBack().then(() => {
+                    subscriber.next(context);
+                }).catch(error => subscriber.error(error))
+            }).catch(e => subscriber.error(e))
         })
     }
 }
