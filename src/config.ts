@@ -1,4 +1,4 @@
-import { IDriverConfiguration } from "./core";
+import { IDriverConfiguration } from "../core";
 
 export interface PrxPuppeteerDriverConfig extends IDriverConfiguration {
     chromium: {

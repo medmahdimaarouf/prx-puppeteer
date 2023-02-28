@@ -20,10 +20,31 @@ $ npm install -g @proxtarctor/cli
 
 ```
 
+## Pipe example should be
+
+```
+@PrxPipe({
+    // required for task xml selector 
+    name:"my-pipe",
+})
+export class MyPipe extends BaseDataPipe<DataNode>{
+
+    accumulate(value:DataNode):void{
+
+    }
+
+    @Accumulator({name:"email",required:boolean})
+    accumulateEmail(value:DataNode):void{
+        //accumulate your nodeValue data fields/items.
+        this.node.value = value;
+    }
+}
+```
+
 ## Action example should be
 
 ```
-@Action({
+@PrxAction({
     // required for task xml selector 
     selector:"my-action",
 })
@@ -43,7 +64,7 @@ NB : - Action can have pipe class as a injected dependency
 
 ## Task example should be
 ```
-@Task({
+@PrxTask({
      /**
         This define the tasks switable drivers.
     */
@@ -96,37 +117,7 @@ export MyTask implements OnInit , OnSuccess , OnDataRecived , OnError{
 </task>
 
 ```
-## Proxtractor porject
-```
-@Proxtarctor({
-    /***
-        This include proxtractor drivers layers .
-            + Browser agent drivers.
-                - proxtracor puppeteeur .
-                - proxtractor selenium .
-                - proxtractor Phantom .
-                ...
-            + Http agent drivers
-                - proxtractor Axios .
-                ...
-    **/
-    drivers:[],
-    /***
-        This include customized tasks + driver preefined tasks.
-    **/
-    tasks:[],
-    /**
-        This define the tasks hirarchy in xml format.
-    */
-    template:"robot.xml"
-})
-export class Project{
-    /*
-        Project lifesycles to be implemented here .
-    */
-}
-```
-## Project schemantics
+## Project schemantics ( to be updated in order of starter projects )
 
 ```
 src
@@ -142,7 +133,27 @@ package.json
 tsconig.json  
 readme.md
 ```
+#Proxtarctor modules design 
 
+```
+@PrxModule({
+    // actions to be declared for driver module
+    extendedActions:[],
+    // deprecated option
+    declarations:[],
+    imports:[],
+    exports:[],
+})
+export class MyModule implements RouteModule,ChildModule{
+    forRoot(config:ModuleConfig):Module{
+
+    }
+
+    forChild(config:ModuleConfig):Module{
+        
+    }
+}
+```
 # Features 
 
 Task Option Multi-selection value options ( example : button type in click puppeteer action .)
@@ -151,9 +162,9 @@ Task Option Multi-selection value options ( example : button type in click puppe
 - ✔ Make task loader.
 - ✔ make task xml parser.
 - ✔ make a framwork logger ( log events => server logs + stdout logger => system logs) .
-- ✕ make driver resolver .
-    - ✕ make agent resolver.
-    - ✕ make driver common tasks/pipes resolver.    
+- ✔ make driver resolver .
+    - ✔ make agent resolver.
+    - ✔ make driver common tasks/pipes resolver.    
 - ✕ make data schema resolver .
 - ✕ make tasks/pipes register .
 - ✕ make concret task script hirarchy ( this should be as a runner inputs) .
@@ -163,40 +174,6 @@ Task Option Multi-selection value options ( example : button type in click puppe
 - Proxtractor multi-driver is disabled by this way.
 - Proxtractor json maniest files for drivers/projects.
 - update module/driver diffs and annotation
-```
-@PrxModule({
-    declarations:[
-    // all actions,tasks and pipes are included here.
-    ],
-    imports:[
-    // all immorted modules are included here 
-    ],
-    exports:[
-    // all exports module are included here.
-    ]
-})
-export class MyModule extends Module{
 
-  // forRoot method created to implement root module injection ( singleton root injecttion ).
-  forRoot(config?:ModuleConfig):Module{
-    return ...
-  }
-  // forChild method created to implement child module injection .
-  forChild(config?:ModuleConfig):Module{
-    return ...
-  }
 
-}
-```
-#Bootsrap module main.ts
 
-```
-import {proxtractor} from "proxtractor";
-
-Proxtractor.bootstrapModule(MyModule).then(res=>
-    console.log(res)
-   ).catch(error=>
-    console.error(error)
- ));
-
-```

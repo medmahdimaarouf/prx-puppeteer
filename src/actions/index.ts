@@ -1,4 +1,4 @@
-import { ActionContext, Option, Action, PrxAction, DataAction, DataSchemaTextNode } from "../core";
+import { ActionContext, Option, Action, PrxAction, DataAction, DataSchemaTextNode } from "../../core";
 import * as puppeteer from "puppeteer";
 import { Observable } from "rxjs";
 import { ChromiumBrowserAgent } from "../agent";
@@ -7,9 +7,7 @@ import { ChromiumBrowserAgent } from "../agent";
     selector: 'text',
 })
 export class TextAction extends DataAction<ChromiumBrowserAgent, DataSchemaTextNode> {
-    public accumulate(data: DataSchemaTextNode, argKey?: string): void {
-        this.data.value = data.value;
-    }
+
     @Option({ name: 'selector', required: true })
     selector: string;
     start(context: ActionContext<ChromiumBrowserAgent>): Observable<ActionContext<ChromiumBrowserAgent>> {
@@ -22,10 +20,14 @@ export class TextAction extends DataAction<ChromiumBrowserAgent, DataSchemaTextN
             }).catch(e => subscriber.error(e))
         })
     }
+
+    public accumulate(data: DataSchemaTextNode, argKey?: string): void {
+        this.data.value = data.value;
+    }
 }
 
 @PrxAction({
-    selector: 'Click'
+    selector: 'click'
 })
 export class ClickAction extends Action<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
@@ -53,7 +55,7 @@ export class ClickAction extends Action<ChromiumBrowserAgent> {
 
 
 @PrxAction({
-    selector: 'Hover'
+    selector: 'hover'
 })
 export class HoverAction extends Action<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
@@ -71,7 +73,7 @@ export class HoverAction extends Action<ChromiumBrowserAgent> {
 }
 
 @PrxAction({
-    selector: 'Focus'
+    selector: 'focus'
 })
 export class FocusAction extends Action<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
@@ -89,7 +91,7 @@ export class FocusAction extends Action<ChromiumBrowserAgent> {
 }
 
 @PrxAction({
-    selector: 'Input'
+    selector: 'input'
 })
 export class InputAction extends Action<ChromiumBrowserAgent> {
     @Option({ name: 'selector', required: true })
@@ -109,7 +111,7 @@ export class InputAction extends Action<ChromiumBrowserAgent> {
 }
 
 @PrxAction({
-    selector: 'NewPage'
+    selector: 'new-page'
 })
 export class NewPageAction extends Action<ChromiumBrowserAgent> {
 
@@ -123,7 +125,7 @@ export class NewPageAction extends Action<ChromiumBrowserAgent> {
 }
 
 @PrxAction({
-    selector: 'GoTo'
+    selector: 'goto'
 })
 export class GoToAction extends Action<ChromiumBrowserAgent> {
     @Option({ name: 'url', required: true })
@@ -140,7 +142,7 @@ export class GoToAction extends Action<ChromiumBrowserAgent> {
 }
 
 @PrxAction({
-    selector: 'GoBack'
+    selector: 'go-back'
 })
 export class GoBackAction extends Action<ChromiumBrowserAgent> {
 
@@ -156,7 +158,7 @@ export class GoBackAction extends Action<ChromiumBrowserAgent> {
 }
 
 @PrxAction({
-    selector: 'GoForward'
+    selector: 'go-forward'
 })
 export class GoForwardAction extends Action<ChromiumBrowserAgent> {
 
