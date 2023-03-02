@@ -17,12 +17,14 @@ import { BrowserAgentDriver, ConfiguredDriver, PrxDriver } from "../core";
     ],
     agent: ChromiumBrowserAgent
 })
-export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> implements BrowserAgentDriver<ChromiumBrowserAgent> {
+export class PuppeteerDriver implements BrowserAgentDriver<ChromiumBrowserAgent> {
+    config: PrxPuppeteerDriverConfig;
     agent: ChromiumBrowserAgent;
-    constructor(c: PrxPuppeteerDriverConfig) { super(c) }
+    //static rootInstance:PuppeteerDriver | null;
+    private constructor(c: PrxPuppeteerDriverConfig) { }
     getAgent(): Promise<ChromiumBrowserAgent> {
         return new Promise((resolve, reject) => {
-            puppeteer.connect({ browserWSEndpoint: this.conig.chromium.wsEndpoint }).then(browser => {
+            puppeteer.connect({ browserWSEndpoint: this.config.chromium.wsEndpoint }).then(browser => {
                 resolve(new ChromiumBrowserAgent(browser))
             }).catch(e => reject(e))
         })
@@ -30,13 +32,22 @@ export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> 
 
     loadAgent(): Promise<ChromiumBrowserAgent> {
         return new Promise((resolve, reject) => {
-            puppeteer.connect({ browserWSEndpoint: this.conig.chromium.wsEndpoint }).then(browser => {
+            puppeteer.connect({ browserWSEndpoint: this.config.chromium.wsEndpoint }).then(browser => {
                 resolve(new ChromiumBrowserAgent(browser))
             }).catch(e => reject(e))
         })
     }
+
     closeAgent(): void {
         throw new Error("Method not implemented.");
+    }
+
+    static forRoot(c: PrxPuppeteerDriverConfig): PuppeteerDriver {
+        return new PuppeteerDriver(c);
+    }
+
+    static forChild(c: PrxPuppeteerDriverConfig): PuppeteerDriver {
+        return new PuppeteerDriver(c);
     }
 }
 
