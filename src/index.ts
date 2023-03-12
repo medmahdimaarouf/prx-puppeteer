@@ -2,7 +2,7 @@ import * as puppeteer from "puppeteer";
 import { ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction } from "./actions";
 import { ChromiumBrowserAgent } from "./agent";
 import { PrxPuppeteerDriverConfig } from "./config";
-import { BrowserAgentDriver, ConfiguredDriver, PrxDriver } from "../core";
+import { BrowserAgentDriver, ConfiguredDriver, PrxDriver } from "./core";
 
 @PrxDriver({
     actions: [
@@ -17,14 +17,12 @@ import { BrowserAgentDriver, ConfiguredDriver, PrxDriver } from "../core";
     ],
     agent: ChromiumBrowserAgent
 })
-export class PuppeteerDriver implements BrowserAgentDriver<ChromiumBrowserAgent> {
-    config: PrxPuppeteerDriverConfig;
+export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> implements BrowserAgentDriver<ChromiumBrowserAgent> {
     agent: ChromiumBrowserAgent;
-    //static rootInstance:PuppeteerDriver | null;
-    private constructor(c: PrxPuppeteerDriverConfig) { }
+    constructor(c: PrxPuppeteerDriverConfig) { super(c) }
     getAgent(): Promise<ChromiumBrowserAgent> {
         return new Promise((resolve, reject) => {
-            puppeteer.connect({ browserWSEndpoint: this.config.chromium.wsEndpoint }).then(browser => {
+            puppeteer.connect({ browserWSEndpoint: this.conig.chromium.wsEndpoint }).then(browser => {
                 resolve(new ChromiumBrowserAgent(browser))
             }).catch(e => reject(e))
         })
@@ -32,24 +30,49 @@ export class PuppeteerDriver implements BrowserAgentDriver<ChromiumBrowserAgent>
 
     loadAgent(): Promise<ChromiumBrowserAgent> {
         return new Promise((resolve, reject) => {
-            puppeteer.connect({ browserWSEndpoint: this.config.chromium.wsEndpoint }).then(browser => {
+            puppeteer.connect({ browserWSEndpoint: this.conig.chromium.wsEndpoint }).then(browser => {
                 resolve(new ChromiumBrowserAgent(browser))
             }).catch(e => reject(e))
         })
     }
-
     closeAgent(): void {
         throw new Error("Method not implemented.");
-    }
-
-    static forRoot(c: PrxPuppeteerDriverConfig): PuppeteerDriver {
-        return new PuppeteerDriver(c);
-    }
-
-    static forChild(c: PrxPuppeteerDriverConfig): PuppeteerDriver {
-        return new PuppeteerDriver(c);
     }
 }
 
 export * from "./actions";
 export * from "./agent";
+
+/*
+
+private agent: puppeteer.Browser;
+    bootstrap(): Promise<any> {
+        return new Promise((resolve, reject) => {
+            puppeteer.connect({
+                browserWSEndpoint: this.puppeteerAgentOptions?.wsEndPoint
+            }).then(res => {
+                resolve(res)
+            }).catch(error => reject(error))
+        })
+    }
+
+    puppeteerAgentOptions?: {
+        wsEndPoint: string,
+        args: Array<string>,
+    };
+    private constructor(chromium: { wsEndPoint: string, args: Array<string> }) {
+        super();
+        this.puppeteerAgentOptions = chromium;
+    }
+    private static instance: PrxPuppeteerModule;
+    static forRoot = (config: PrxPuppeteerModuleConfig): PrxPuppeteerModule => {
+        if (PrxPuppeteerModule.instance) throw new Error('PrxPuppeteerModule called for root twice')
+        else PrxPuppeteerModule.instance = new PrxPuppeteerModule({ wsEndPoint: config.chromium.wsEndpoint, args: config.chromium.args });
+        return PrxPuppeteerModule.instance;
+    }
+
+    static forChild = (config: PrxPuppeteerModuleConfig): PrxPuppeteerModule => {
+        return new PrxPuppeteerModule({ wsEndPoint: config.chromium.wsEndpoint, args: config.chromium.args });
+    }
+    */
+
