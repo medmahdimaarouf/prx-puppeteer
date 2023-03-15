@@ -1,11 +1,15 @@
-import { ActionContext, Option, Action, PrxAction, DataAction, DataSchemaTextNode, ActionObservable } from "../core";
+import { ActionContext, Option, Action, PrxAction, DataAction, DataSchemaTextNode, ActionObservable, DataSchemaNode, IDataSchemaNode } from "../core";
 import * as puppeteer from "puppeteer";
 import { ChromiumBrowserAgent } from "../agent";
+
+export abstract class PuppeteerAction extends Action<ChromiumBrowserAgent>{ }
+export abstract class PuppeteerDataAction<D extends IDataSchemaNode> extends DataAction<ChromiumBrowserAgent, D>{ }
+
 
 @PrxAction({
     selector: 'text',
 })
-export class TextAction extends DataAction<ChromiumBrowserAgent, DataSchemaTextNode> {
+export class TextAction extends PuppeteerDataAction<DataSchemaTextNode> {
 
     @Option({ name: 'selector', required: true })
     selector: string;
@@ -28,7 +32,7 @@ export class TextAction extends DataAction<ChromiumBrowserAgent, DataSchemaTextN
 @PrxAction({
     selector: 'Click'
 })
-export class ClickAction extends Action<ChromiumBrowserAgent> {
+export class ClickAction extends PuppeteerAction {
     @Option({ name: 'selector', required: true })
     selector: string;
     @Option({ name: 'delay' })
@@ -56,7 +60,7 @@ export class ClickAction extends Action<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'Hover'
 })
-export class HoverAction extends Action<ChromiumBrowserAgent> {
+export class HoverAction extends PuppeteerAction {
     @Option({ name: 'selector', required: true })
     selector: string;
 
@@ -74,7 +78,7 @@ export class HoverAction extends Action<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'Focus'
 })
-export class FocusAction extends Action<ChromiumBrowserAgent> {
+export class FocusAction extends PuppeteerAction {
     @Option({ name: 'selector', required: true })
     selector: string;
 
@@ -92,7 +96,7 @@ export class FocusAction extends Action<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'Input'
 })
-export class InputAction extends Action<ChromiumBrowserAgent> {
+export class InputAction extends PuppeteerAction {
     @Option({ name: 'selector', required: true })
     selector: string;
     @Option({ name: 'text', required: true })
@@ -112,7 +116,7 @@ export class InputAction extends Action<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'NewPage'
 })
-export class NewPageAction extends Action<ChromiumBrowserAgent> {
+export class NewPageAction extends PuppeteerAction {
 
     start(context: ActionContext<ChromiumBrowserAgent>): ActionObservable<ActionContext<ChromiumBrowserAgent>> {
         return new ActionObservable(async subscriber => {
@@ -126,7 +130,7 @@ export class NewPageAction extends Action<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'GoTo'
 })
-export class GoToAction extends Action<ChromiumBrowserAgent> {
+export class GoToAction extends PuppeteerAction {
     @Option({ name: 'url', required: true })
     url: string;
     start(context: ActionContext<ChromiumBrowserAgent>): ActionObservable<ActionContext<ChromiumBrowserAgent>> {
@@ -143,7 +147,7 @@ export class GoToAction extends Action<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'GoBack'
 })
-export class GoBackAction extends Action<ChromiumBrowserAgent> {
+export class GoBackAction extends PuppeteerAction {
 
     start(context: ActionContext<ChromiumBrowserAgent>): ActionObservable<ActionContext<ChromiumBrowserAgent>> {
         return new ActionObservable(async subscriber => {
@@ -159,7 +163,7 @@ export class GoBackAction extends Action<ChromiumBrowserAgent> {
 @PrxAction({
     selector: 'GoForward'
 })
-export class GoForwardAction extends Action<ChromiumBrowserAgent> {
+export class GoForwardAction extends PuppeteerAction {
 
     start(context: ActionContext<ChromiumBrowserAgent>): ActionObservable<ActionContext<ChromiumBrowserAgent>> {
         return new ActionObservable(async subscriber => {
