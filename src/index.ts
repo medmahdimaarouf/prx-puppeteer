@@ -1,21 +1,12 @@
 import * as puppeteer from "puppeteer";
-import { ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction } from "./actions";
+import { ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, PuppeteerAction, TextAction } from "./actions";
 import { ChromiumBrowserAgent } from "./agent";
 import { PrxPuppeteerDriverConfig } from "./config";
 import { BrowserAgentDriver, ConfiguredDriver, PrxDriver } from "./core";
 
 @PrxDriver({
-    actions: [
-        TextAction,
-        ClickAction,
-        HoverAction,
-        FocusAction,
-        InputAction,
-        NewPageAction,
-        GoBackAction,
-        GoForwardAction,
-    ],
-    agent: ChromiumBrowserAgent
+    agent: ChromiumBrowserAgent,
+    baseAction: PuppeteerAction
 })
 export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> implements BrowserAgentDriver<ChromiumBrowserAgent> {
     agent: ChromiumBrowserAgent;

@@ -1,7 +1,6 @@
 import { BrowserAgent } from "../core";
 import { Browser, Page } from "puppeteer";
 
-
 export class ChromiumBrowserAgent extends BrowserAgent {
     browser: Browser;
     constructor(browser: Browser) {
