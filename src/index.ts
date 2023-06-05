@@ -13,7 +13,7 @@ export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> 
     constructor(c: PrxPuppeteerDriverConfig) { super(c) }
     getAgent(): Promise<ChromiumBrowserAgent> {
         return new Promise((resolve, reject) => {
-            puppeteer.connect({ browserWSEndpoint: this.conig.chromium.wsEndpoint }).then(browser => {
+            puppeteer.connect({ browserWSEndpoint: this.config.chromium.wsEndpoint }).then(browser => {
                 resolve(new ChromiumBrowserAgent(browser))
             }).catch(e => reject(e))
         })
@@ -21,7 +21,7 @@ export class PuppeteerDriver extends ConfiguredDriver<PrxPuppeteerDriverConfig> 
 
     loadAgent(): Promise<ChromiumBrowserAgent> {
         return new Promise((resolve, reject) => {
-            puppeteer.connect({ browserWSEndpoint: this.conig.chromium.wsEndpoint }).then(browser => {
+            puppeteer.connect({ browserWSEndpoint: this.config.chromium.wsEndpoint }).then(browser => {
                 resolve(new ChromiumBrowserAgent(browser))
             }).catch(e => reject(e))
         })
