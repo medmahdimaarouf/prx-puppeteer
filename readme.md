@@ -157,10 +157,6 @@ Task Option Multi-selection value options ( example : button type in click puppe
 - ✔ make concret task script hirarchy ( this should be as a runner inputs) .
 - ✔ make task runner .
 - ✔ make module scope strategy.
-- ✔ make proxtractor engine .
+- ✕ make proxtractor engine .
 - ✕ make proxtractor router module .
-
-##ATTENTION : 
-- Proxtractor multi-driver is disabled by this way.
-- Proxtractor json maniest files for drivers/projects.
-- update module/driver diffs and annotation
+- ✕ make proxtractor project REST service.
