@@ -1,9 +1,9 @@
 
 <p align="center">
-  <a href="http://proxtractor.com/" target="blank"><img src="http://proxtractor.com/img/logo-small.svg" width="120" alt="Proxtractor Logo" /></a>
+  <a href="http://proxtractor.com/" target="blank"><img src="https://res.cloudinary.com/medmahdimaarouf/image/upload/v1690126172/Proxtractor/prx-logo-dark.svg" width="120" alt="Proxtractor Logo" /></a>
 </p>
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="blank">Node.js</a> framework for building efficient and scalable web services automation applications.</p>
+  <p align="center">A progressive <a href="http://nodejs.org" target="blank">Node.js</a> RPA framework for building efficient and scalable web services automation applications.</p>
 
 ## Description
 
@@ -48,12 +48,14 @@ export class MyPipe extends BaseDataPipe<IDataSchemaNode>{
     // required for task xml template 
     selector:"my-action",
 })
-export class MyAction extends BaseAction<Agent>{
-
+export class MyAction /* implement Action lifecycle like OnInit , OnDestroy , OnSuccess , OnDataRecived .... */{
     @Option({name:string,required:boolean})
 
-    start(context:ActionContext<Agent>):ActionObservable<ActionContext<Agent>>{
+    constructor(){private driver:MyDriver /* other dependecies*/}
+
+    start(context:ActionContext):ActionObservable<ActionContext>{
         return new ActionObservable((async subscriber=>{
+            // this.driver.agent. ...
             await subscriber.next(context);
             subscriber.complete()
         }))
@@ -62,6 +64,20 @@ export class MyAction extends BaseAction<Agent>{
 ```
 NB : - Action can have pipe class as a injected dependency 
      - Action should have driver agent type generic type.
+
+```
+@PrxInjectable({
+    // Injectable params coming soon
+})
+export class ChromiumAgent{
+    // configuration values injected from PrxConfigService for environment variables
+    @Config({name:string,required:boolean})
+
+    constructor(){}
+
+}
+```
+
 
 ## Task example should be
 ```
@@ -118,10 +134,11 @@ src
     tasks
         main.task.ts
         main.task.xml
-    robot.xml
-    main.ts
+    modules
+        app.module.ts
+main.ts
 .gitingore
-proxtractor.json    
+.env    
 package.json  
 tsconig.json  
 readme.md
@@ -134,10 +151,10 @@ readme.md
     declarations:[],
     imports:[],
     exports:[],
-    // driver usage in this module
-    driver:MyDriver
+    // providers in this module
+    providers:[]
 })
-export class MyModule implements RouteModule,ChildModule{
+export class MyModule {
     
 }
 ```
@@ -145,20 +162,4 @@ export class MyModule implements RouteModule,ChildModule{
 
 Task Option Multi-selection value options ( example : button type in click puppeteer action .)
 
-- ✔ Make action loader ( task template stack => make your own xml parser).
-- ✔ Make task loader.
-- ✔ make task xml parser.
-- ✔ make a framwork logger ( log events => server logs + stdout logger => system logs) .
-- ✔ make driver resolver .
-    - ✔ make agent resolver.
-    - ✔ make driver common tasks/pipes resolver.    
-- ✕ make data schema resolver .
-- ✔ make modules scope hirarchy .
-- ✔ make concret task script hirarchy ( this should be as a runner inputs) .
-- ✔ make module scope strategy.
-- ✕ make Module provider strategy .
-- ✕ make proxtractor engine .
-- ✕ make proxtractor router module .
-- ✕ make proxtractor project REST service.
-- ✕ Dependency injection stack
 
