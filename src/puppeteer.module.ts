@@ -1,67 +1,28 @@
-import {
-  ClickAction,
-  FocusAction,
-  GoBackAction,
-  GoForwardAction,
-  HoverAction,
-  InputAction,
-  NewPageAction,
-  PuppeteerAction,
-  TextAction,
-} from "./actions";
-import { ModuleWithProvider, PrxModule } from "./core";
-import { PrxPuppeteerDriver, PrxPuppeteerDriverConfig } from "./puppeteer.driver";
+import { CommonModule, DynamicModule, PrxModule, Inject, InitializableModule } from "@proxtractor/common";
+import { ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction } from "./actions";
+import { ChromiumBrowserAgent } from "./agent";
+import { PRX_DRIVER_CONFIG_TOKEN, PrxPuppeteerModuleConfig } from "./config";
 
 @PrxModule({
-  decalration: [
-    ClickAction,
-    FocusAction,
-    GoBackAction,
-    GoForwardAction,
-    HoverAction,
-    InputAction,
-    NewPageAction,
-    PuppeteerAction,
-    TextAction,
-  ],
-  imports: [],
-  exports: [
-    ClickAction,
-    FocusAction,
-    GoBackAction,
-    GoForwardAction,
-    HoverAction,
-    InputAction,
-    NewPageAction,
-    PuppeteerAction,
-    TextAction,
-  ],
-  providers:[
-    PrxPuppeteerDriver
-  ]
+  decalration: [ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction],
+  imports: [CommonModule],
+  exports: [ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction],
+  providers: [ChromiumBrowserAgent],
 })
-export class PrxPuppeteerModule {
-    static forRoot(options:PrxPuppeteerDriverConfig):ModuleWithProvider<PrxPuppeteerModule>{
-        return {
-            module:PrxPuppeteerModule,
-            providers:[
-                {
-                    provider: PrxPuppeteerDriverConfig,
-                    useValue:options
-                }
-            ]
-        }
-    }
+export class PrxPuppeteerDriverModule implements InitializableModule {
+  static configure(options: PrxPuppeteerModuleConfig): DynamicModule {
+    return {
+      module: PrxPuppeteerDriverModule,
+      providers: [
+        {
+          provide: PRX_DRIVER_CONFIG_TOKEN,
+          useValue: options,
+        },
+      ],
+    };
+  }
 
-    static forChild(options:PrxPuppeteerDriverConfig):ModuleWithProvider<PrxPuppeteerModule>{
-        return {
-            module:PrxPuppeteerModule,
-            providers:[
-                {
-                    provider: PrxPuppeteerDriverConfig,
-                    useValue:options
-                }
-            ]
-        }
-    }
+  init(@Inject(PRX_DRIVER_CONFIG_TOKEN) config: PrxPuppeteerModuleConfig, agent: ChromiumBrowserAgent): Promise<unknown> {
+    return agent.connect(config.chromium);
+  }
 }
