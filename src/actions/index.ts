@@ -1,22 +1,21 @@
-import { ActionContext, Option, Action, PrxAction, DataAction, DataSchemaTextNode, ActionObservable, DataSchemaNode, IDataSchemaNode } from "../core";
+import { Action, ActionContext, ActionObservable, DataSchemaTextNode, Option, PrxAction } from "@proxtractor/common";
 import * as puppeteer from "puppeteer";
 import { ChromiumBrowserAgent } from "../agent";
-import { PrxPuppeteerDriver } from "src/puppeteer.driver";
-
-export abstract class PuppeteerAction extends Action<PrxPuppeteerDriver>{ }
-export abstract class PuppeteerDataAction<S extends IDataSchemaNode> extends DataAction<PrxPuppeteerDriver, S>{ }
 
 
 @PrxAction({
     selector: 'text',
 })
-export class TextAction extends PuppeteerDataAction<DataSchemaTextNode> {
+export class TextAction extends Action {
 
     @Option({ name: 'selector', required: true })
     selector: string;
+    constructor(private agent:ChromiumBrowserAgent){
+        super()
+    }
     start(context: ActionContext): ActionObservable<ActionContext> {
         return new ActionObservable(async subscriber => {
-            this.driver.agent.getPage<puppeteer.Page>(0).then(page => {
+            this.agent.getPage<puppeteer.Page>(0).then(page => {
                 page.$eval(this.selector, (elm) => elm.textContent).then(async text => {
                     this.accumulate(new DataSchemaTextNode(text!));
                     await subscriber.next(context);
@@ -34,7 +33,7 @@ export class TextAction extends PuppeteerDataAction<DataSchemaTextNode> {
 @PrxAction({
     selector: 'click'
 })
-export class ClickAction extends PuppeteerAction {
+export class ClickAction extends Action{
     @Option({ name: 'selector', required: true })
     selector: string;
     @Option({ name: 'delay' })
@@ -43,9 +42,12 @@ export class ClickAction extends PuppeteerAction {
     clickCount: number;
     @Option({ name: 'button' })
     button: 'left' | 'right' | 'middle' | 'back' | 'forward';
+    constructor(private agent:ChromiumBrowserAgent){
+        super()
+    }
     start(context: ActionContext): ActionObservable<ActionContext> {
         return new ActionObservable(async subscriber => {
-            this.driver.agent.getPage<puppeteer.Page>(0).then(page => {
+            this.agent.getPage<puppeteer.Page>(0).then(page => {
                 page.click(this.selector, this.hasOptions() ? { delay: this.delay, button: this.button, clickCount: this.clickCount } : undefined).then(async () => {
                     await subscriber.next(context);
                     subscriber.complete(context);
@@ -63,13 +65,15 @@ export class ClickAction extends PuppeteerAction {
 @PrxAction({
     selector: 'hover'
 })
-export class HoverAction extends PuppeteerAction {
+export class HoverAction extends Action {
     @Option({ name: 'selector', required: true })
     selector: string;
-
+    constructor(private agent:ChromiumBrowserAgent){
+        super()
+    }
     start(context: ActionContext): ActionObservable<ActionContext> {
         return new ActionObservable(async subscriber => {
-            this.driver.agent.getPage<puppeteer.Page>(0).then(page => {
+            this.agent.getPage<puppeteer.Page>(0).then(page => {
                 page.hover(this.selector).then(async () => {
                     await subscriber.next(context);
                     subscriber.complete(context);
@@ -82,13 +86,15 @@ export class HoverAction extends PuppeteerAction {
 @PrxAction({
     selector: 'focus'
 })
-export class FocusAction extends PuppeteerAction {
+export class FocusAction extends Action {
     @Option({ name: 'selector', required: true })
     selector: string;
-
+    constructor(private agent:ChromiumBrowserAgent){
+        super()
+    }
     start(context: ActionContext): ActionObservable<ActionContext> {
         return new ActionObservable(async subscriber => {
-            this.driver.agent.getPage<puppeteer.Page>(0).then(page => {
+            this.agent.getPage<puppeteer.Page>(0).then(page => {
                 page.focus(this.selector).then(async () => {
                     await subscriber.next(context);
                     subscriber.complete(context);
@@ -101,15 +107,17 @@ export class FocusAction extends PuppeteerAction {
 @PrxAction({
     selector: 'input'
 })
-export class InputAction extends PuppeteerAction {
+export class InputAction extends Action {
     @Option({ name: 'selector', required: true })
     selector: string;
     @Option({ name: 'text', required: true })
     text: string;
-
+    constructor(private agent:ChromiumBrowserAgent){
+        super()
+    }
     start(context: ActionContext): ActionObservable<ActionContext> {
         return new ActionObservable(async subscriber => {
-            this.driver.agent.getPage<puppeteer.Page>(0).then(page => {
+            this.agent.getPage<puppeteer.Page>(0).then(page => {
                 page.type(this.selector, this.text).then(async () => {
                     await subscriber.next(context);
                     subscriber.complete(context);
@@ -122,11 +130,13 @@ export class InputAction extends PuppeteerAction {
 @PrxAction({
     selector: 'newPage'
 })
-export class NewPageAction extends PuppeteerAction {
-
+export class NewPageAction extends Action {
+    constructor(private agent:ChromiumBrowserAgent){
+        super()
+    }
     start(context: ActionContext): ActionObservable<ActionContext> {
         return new ActionObservable(async subscriber => {
-            this.driver.agent.getPage(0).then(async () => {
+            this.agent.getPage(0).then(async () => {
                 await subscriber.next(context);
                 subscriber.complete(context);
             }).catch(error => subscriber.error(error))
@@ -137,12 +147,15 @@ export class NewPageAction extends PuppeteerAction {
 @PrxAction({
     selector: 'goto'
 })
-export class GoToAction extends PuppeteerAction {
+export class GoToAction extends Action {
     @Option({ name: 'url', required: true })
     url: string;
+    constructor(private agent:ChromiumBrowserAgent){
+        super()
+    }
     start(context: ActionContext): ActionObservable<ActionContext> {
         return new ActionObservable(async subscriber => {
-            this.driver.agent.getPage<puppeteer.Page>(0).then(page => {
+            this.agent.getPage<puppeteer.Page>(0).then(page => {
                 page.goto(this.url).then(async () => {
                     await subscriber.next(context);
                     subscriber.complete(context);
@@ -155,11 +168,13 @@ export class GoToAction extends PuppeteerAction {
 @PrxAction({
     selector: 'goback'
 })
-export class GoBackAction extends PuppeteerAction {
-
+export class GoBackAction extends Action {
+    constructor(private agent:ChromiumBrowserAgent){
+        super()
+    }
     start(context: ActionContext): ActionObservable<ActionContext> {
         return new ActionObservable(async subscriber => {
-            this.driver.agent.getPage<puppeteer.Page>(0).then(page => {
+            this.agent.getPage<puppeteer.Page>(0).then(page => {
                 page.goBack().then(async () => {
                     await subscriber.next(context);
                     subscriber.complete(context);
@@ -172,11 +187,13 @@ export class GoBackAction extends PuppeteerAction {
 @PrxAction({
     selector: 'goforward'
 })
-export class GoForwardAction extends PuppeteerAction {
-
+export class GoForwardAction extends Action {
+    constructor(private agent:ChromiumBrowserAgent){
+        super()
+    }
     start(context: ActionContext): ActionObservable<ActionContext> {
         return new ActionObservable(async subscriber => {
-            this.driver.agent.getPage<puppeteer.Page>(0).then(page => {
+            this.agent.getPage<puppeteer.Page>(0).then(page => {
                 page.goBack().then(async () => {
                     await subscriber.next(context);
                     subscriber.complete(context);
