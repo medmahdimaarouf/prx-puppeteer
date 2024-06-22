@@ -1,9 +1,6 @@
-import { AgentException } from "../core";
 
-export class ChromiumAgentException extends AgentException {
+export class ChromiumAgentException {
     constructor(error: Error, kind: string) {
-        super(error);
-        this.kind = kind;
     }
 }
 
