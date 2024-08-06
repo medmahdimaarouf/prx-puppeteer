@@ -16,10 +16,10 @@ Read more [here](https://docs.proxtractor.com/cli/overview).
 ## Installation
 
 ```
-$ npm install -g @proxtractor/cli
+$ npm install -g @proxtractor/core
 
 ```
-
+<!> : take care about project architecture if you want to install as /cli 
 ## Pipe example should be
 
 ```
@@ -95,21 +95,26 @@ export MyTask implements OnInit , OnSuccess , OnDataRecived , OnError{
 
 }
 ```
-## Task template should be
+## Task template should be 
 
 ```
+
 <?xml version="1.0" encoding="UTF-8" ?>
 <task>
-    <title>Task title here</title>
-    <description>
-        <!-- Task description here -->
-    </description>
-    <version>1.0</version>
+    <metadata>
+        <meta type="title">
+            <!-- Task title here -->
+        </meta>
+        <meta type="description">
+            <!-- Task description here -->
+        </meta>
+        <meta type="version">1.0</meta>
+    </metadata>
     <input>
         <schema>
         </schema>
     </input>
-    <script>
+    <playbook>
         <pipe-selector>
             <!--
                 The engine will affect each action return data to each pipe accumulator in key order.
@@ -121,7 +126,7 @@ export MyTask implements OnInit , OnSuccess , OnDataRecived , OnError{
             <action-selector>
             </action-selector>
         </pipe-selector>
-    </script>
+    </playbook>
 </task>
 
 ```
@@ -159,7 +164,18 @@ export class MyModule {
 }
 ```
 # Features 
+to be listed
 
-Task Option Multi-selection value options ( example : button type in click puppeteer action .)
+# Missing features from 06/08/2024
 
+- Task Option Multi-selection value options ( example : button type in click puppeteer action .)
+- Task Option Multi-selection value options ( example : button type in click puppeteer action ).
+- Modules initialization .
+- Pre- Parsing & building tasks.
+- Data store / file store services.
+- Data accumlations in data pipes engine task worker.
+- Routing and server.
+- Confgiuration service.
+- Cli create , build run and manage projects .
+- Tasks , modules and actions lifecycles
 
