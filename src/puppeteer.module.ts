@@ -1,16 +1,22 @@
-import { CommonModule, DynamicModule, PrxModule, Inject, InitializableModule } from "@proxtractor/common";
-import { ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction } from "./actions";
+import { CommonModule, InitializableModule, Inject, ModuleWithProviders, PrxModule } from "@proxtractor/common";
 import { ChromiumBrowserAgent } from "./agent";
 import { PRX_DRIVER_CONFIG_TOKEN, PrxPuppeteerModuleConfig } from "./config";
+import { PuppeteerClickAction } from "./actions/click.action/click.actions";
+import { PuppeteerFocusAction } from "./actions/focus.action/focus.action";
+import { PuppeteerGoBackAction } from "./actions/go-back.action/go-back.action";
+import { PuppeteerGoForwardAction } from "./actions/go-froward.action/go-forward.action";
+import { PuppeteerHoverAction } from "./actions/hover.action/hover.action";
+import { PuppeteerInputAction } from "./actions/input.action/input.action";
+import { PuppeteerNewPageAction } from "./actions/new-page.action/new-page.action";
 
 @PrxModule({
-  decalration: [ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction],
+  decalration: [PuppeteerClickAction, PuppeteerFocusAction, PuppeteerGoBackAction, PuppeteerGoForwardAction, PuppeteerHoverAction, PuppeteerInputAction, PuppeteerNewPageAction],
   imports: [CommonModule],
-  exports: [ClickAction, FocusAction, GoBackAction, GoForwardAction, HoverAction, InputAction, NewPageAction, TextAction],
+  exports: [PuppeteerClickAction, PuppeteerFocusAction, PuppeteerGoBackAction, PuppeteerGoForwardAction, PuppeteerHoverAction, PuppeteerInputAction, PuppeteerNewPageAction],
   providers: [ChromiumBrowserAgent],
 })
 export class PrxPuppeteerDriverModule implements InitializableModule {
-  static configure(options: PrxPuppeteerModuleConfig): DynamicModule {
+  static configure(options: PrxPuppeteerModuleConfig): ModuleWithProviders {
     return {
       module: PrxPuppeteerDriverModule,
       providers: [

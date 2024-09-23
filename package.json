@@ -8,6 +8,7 @@
     "tsc": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.json",
     "build:watch": "tsc -p tsconfig.json --watch",
+    "link:deps": "npm link @proxtractor/common @proxtractor/testing",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "ProXtractor LCC",
@@ -21,7 +22,10 @@
     "rxjs": "^7.2.0"
   },
   "devDependencies": {
-    "@proxtractor/common":"file:@proxtractor/common/dist",
+    "@proxtractor/common": "file:@proxtractor/common/dist",
+    "@proxtractor/testing": "file:@proxtractor/testing/dist",
+    "@types/jest": "^29.5.12",
+    "@types/jsdom": "^21.1.1",
     "@types/node": "^16.0.0",
     "@typescript-eslint/eslint-plugin": "^5.0.0",
     "@typescript-eslint/parser": "^5.0.0",

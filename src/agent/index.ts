@@ -1,5 +1,5 @@
-import puppeteer, { Browser, ConnectOptions, Page } from "puppeteer";
 import { PrxInjectable } from "@proxtractor/common";
+import puppeteer, { Browser, ConnectOptions } from "puppeteer";
 
 @PrxInjectable({
   providIn: "root",
